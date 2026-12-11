@@ -8,6 +8,8 @@ Deploy: Render.com (free tier) — see README.md
 """
 
 from mcp.server.fastmcp import FastMCP
+
+from http_auth import build_mcp_kwargs, run_with_token
 import httpx
 import asyncio
 import csv
@@ -29,7 +31,7 @@ import pymupdf4llm    # pip install pymupdf4llm
 from typing import Optional
 
 _port = int(os.environ.get("PORT", 8000))
-mcp = FastMCP("research-mcp", host="0.0.0.0", port=_port, stateless_http=True)
+mcp = FastMCP("research-mcp", **build_mcp_kwargs())
 
 PUBMED_API_KEY = os.environ.get("PUBMED_API_KEY", "")
 PUBMED_EMAIL   = os.environ.get("PUBMED_EMAIL", "research@qara.com.br")
@@ -3422,7 +3424,7 @@ async def find_expert_reviewers(
 import sqlite3
 import hashlib
 
-_DB_PATH = "/tmp/research_monitor.db"
+_DB_PATH = os.path.join(os.environ.get("DATA_DIR", "/tmp"), "research_monitor.db")
 
 def _init_db():
     conn = sqlite3.connect(_DB_PATH)
@@ -4498,4 +4500,4 @@ def _format_fulltext(
 
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http")
+    run_with_token(mcp)

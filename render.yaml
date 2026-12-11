@@ -14,3 +14,5 @@ services:
         sync: false
       - key: SEMANTIC_SCHOLAR_API_KEY
         sync: false
+      - key: MCP_HTTP_TOKEN
+        sync: false
