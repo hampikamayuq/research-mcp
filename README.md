@@ -193,3 +193,16 @@ NIH RePORTER · WHO IRIS · OMIM
 
 ## License
 MIT
+
+
+## Token de acesso
+
+O servidor só responde a quem manda o token definido em `MCP_HTTP_TOKEN`
+(mínimo 32 caracteres, gere com `openssl rand -hex 32`). Sem ele, não sobe.
+
+- Header: `Authorization: Bearer <token>`
+- Ou na URL, para conectores que só aceitam URL (conector personalizado do claude.ai): `https://<host>/mcp?key=<token>`
+- `/health` responde sem token, para o healthcheck.
+- `MCP_ALLOWED_HOSTS` (opcional): hosts aceitos, separados por vírgula. Também passa a checar o header Origin; teste os conectores antes de ligar.
+- `DATA_DIR` (opcional): pasta do SQLite do `monitor_topic`. Padrão `/tmp`.
+- O log de acesso do uvicorn fica desligado para o token da URL não ir para o log.
